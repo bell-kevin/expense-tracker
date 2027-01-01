@@ -1,0 +1,25 @@
+
+Running 20 tests using 2 workers
+
+  ✓   2 [desktop] › browser-tests/expenses.spec.ts:5:1 › add an expense, and it is still there after closing the site (600ms)
+  ✓   1 [desktop] › browser-tests/expenses.spec.ts:29:1 › the last 7 days and all, each with its total (641ms)
+  ✓   3 [desktop] › browser-tests/expenses.spec.ts:45:1 › change an expense (540ms)
+  ✓   4 [desktop] › browser-tests/expenses.spec.ts:62:1 › delete an expense, and undo it (629ms)
+  ✓   5 [desktop] › browser-tests/expenses.spec.ts:81:1 › an older expense shows under All right away (462ms)
+  ✓   6 [desktop] › browser-tests/expenses.spec.ts:91:1 › says what is missing, next to where it goes (483ms)
+  ✓   7 [desktop] › browser-tests/expenses.spec.ts:108:1 › the Back button closes a screen and keeps the place in the list (425ms)
+  ✓   8 [desktop] › browser-tests/expenses.spec.ts:121:1 › save a backup, lose everything, and bring it back (549ms)
+  ✓   9 [desktop] › browser-tests/expenses.spec.ts:148:1 › a file that is no backup changes nothing, and a bad line is named (356ms)
+  ✓  11 [desktop] › browser-tests/expenses.spec.ts:177:1 › says so when the browser keeps nothing (343ms)
+  ✓  12 [desktop] › browser-tests/expenses.spec.ts:189:1 › damaged data is set aside, never written over (247ms)
+  ✓  10 [desktop] › browser-tests/expenses.spec.ts:161:1 › two tabs keep each other’s expenses (770ms)
+  ✓  13 [desktop] › browser-tests/expenses.spec.ts:197:1 › opens with no signal after the first visit (348ms)
+  ✓  14 [desktop] › browser-tests/layout.spec.ts:50:3 › every screen fits with letters 1 times as large (1.2s)
+  ✓  15 [desktop] › browser-tests/layout.spec.ts:50:3 › every screen fits with letters 1.56 times as large (1.4s)
+  ✓  17 [desktop] › browser-tests/layout.spec.ts:81:1 › light and dark follow the phone (289ms)
+  ✓  16 [desktop] › browser-tests/layout.spec.ts:50:3 › every screen fits with letters 2 times as large (1.6s)
+  ✓  18 [desktop] › browser-tests/pictures.spec.ts:8:5 › axe › no accessibility faults in light (941ms)
+  ✓  20 [desktop] › browser-tests/pictures.spec.ts:25:1 › pictures (362ms)
+  ✓  19 [desktop] › browser-tests/pictures.spec.ts:8:5 › axe › no accessibility faults in dark (921ms)
+
+  20 passed (8.0s)
