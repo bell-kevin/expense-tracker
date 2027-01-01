@@ -1,8 +1,8 @@
 name: CI
 
-# Installs the app and builds its JavaScript bundle on every pull request and
-# every push to main, so an update that breaks the build is caught before it
-# is merged rather than the next time someone opens the app.
+# On every pull request and every push to main: the tests of the amounts, the
+# days and the backup, a build, and then the site itself in the engines of
+# Chrome, Safari and Firefox, at phone and desktop sizes and with large letters.
 on:
   pull_request:
   push:
@@ -13,23 +13,48 @@ permissions:
 
 jobs:
   build:
-    name: Install and build the app
+    name: Check and build the site
     runs-on: ubuntu-latest
-    env:
-      EXPO_NO_TELEMETRY: "1"
     steps:
       - uses: actions/checkout@v7
-
       - uses: actions/setup-node@v7
         with:
           node-version: 22
           cache: npm
+      - run: npm ci
+      - run: npm run lint
+      - run: npm test
+      - run: npm run build
 
-      - name: Install
-        run: npm ci
-
-      - name: Build the Android bundle
-        run: npx expo export --platform android --output-dir "$RUNNER_TEMP/android"
-
-      - name: Build the web app
-        run: npx expo export --platform web --output-dir "$RUNNER_TEMP/web"
+  browser:
+    name: Use the site (${{ matrix.browser }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - browser: chromium
+            projects: --project=phone --project=small --project=desktop
+          - browser: webkit
+            projects: --project=iphone
+          - browser: firefox
+            projects: --project=firefox
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - name: Install the browser
+        run: npx playwright install --with-deps ${{ matrix.browser }}
+      - name: Use the site
+        run: npx playwright test ${{ matrix.projects }}
+      - name: Keep the pictures
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: pictures-${{ matrix.browser }}
+          path: test-results/
+          retention-days: 7
