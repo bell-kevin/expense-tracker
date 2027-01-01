@@ -1,0 +1,25 @@
+
+Running 20 tests using 2 workers
+
+  ✓   2 [phone] › browser-tests/expenses.spec.ts:5:1 › add an expense, and it is still there after closing the site (610ms)
+  ✓   1 [phone] › browser-tests/expenses.spec.ts:29:1 › the last 7 days and all, each with its total (669ms)
+  ✓   3 [phone] › browser-tests/expenses.spec.ts:45:1 › change an expense (558ms)
+  ✓   4 [phone] › browser-tests/expenses.spec.ts:62:1 › delete an expense, and undo it (640ms)
+  ✓   5 [phone] › browser-tests/expenses.spec.ts:81:1 › an older expense shows under All right away (458ms)
+  ✓   6 [phone] › browser-tests/expenses.spec.ts:91:1 › says what is missing, next to where it goes (476ms)
+  ✓   7 [phone] › browser-tests/expenses.spec.ts:108:1 › the Back button closes a screen and keeps the place in the list (442ms)
+  ✓   8 [phone] › browser-tests/expenses.spec.ts:121:1 › save a backup, lose everything, and bring it back (559ms)
+  ✓   9 [phone] › browser-tests/expenses.spec.ts:148:1 › a file that is no backup changes nothing, and a bad line is named (378ms)
+  ✓  11 [phone] › browser-tests/expenses.spec.ts:177:1 › says so when the browser keeps nothing (374ms)
+  ✓  10 [phone] › browser-tests/expenses.spec.ts:161:1 › two tabs keep each other’s expenses (725ms)
+  ✓  12 [phone] › browser-tests/expenses.spec.ts:189:1 › damaged data is set aside, never written over (299ms)
+  ✓  13 [phone] › browser-tests/expenses.spec.ts:197:1 › opens with no signal after the first visit (363ms)
+  ✓  14 [phone] › browser-tests/layout.spec.ts:50:3 › every screen fits with letters 1 times as large (1.5s)
+  ✓  15 [phone] › browser-tests/layout.spec.ts:50:3 › every screen fits with letters 1.56 times as large (1.7s)
+  ✓  17 [phone] › browser-tests/layout.spec.ts:81:1 › light and dark follow the phone (266ms)
+  ✓  18 [phone] › browser-tests/pictures.spec.ts:8:5 › axe › no accessibility faults in light (940ms)
+  ✓  16 [phone] › browser-tests/layout.spec.ts:50:3 › every screen fits with letters 2 times as large (2.0s)
+  ✓  19 [phone] › browser-tests/pictures.spec.ts:8:5 › axe › no accessibility faults in dark (1.0s)
+  ✓  20 [phone] › browser-tests/pictures.spec.ts:25:1 › pictures (1.0s)
+
+  20 passed (8.7s)
