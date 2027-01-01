@@ -10,6 +10,9 @@ updates:
     schedule:
       interval: "weekly"
     groups:
+      # react and react-dom have to be the same version, so they move together.
+      react:
+        patterns: ["react", "react-dom", "@types/react", "@types/react-dom"]
       # One pull request a week for every minor and patch update. Major
       # version jumps stay out of the group and come as their own pull
       # requests, so one that can't be installed yet doesn't hold up the rest.
@@ -17,13 +20,8 @@ updates:
       minor-and-patch:
         patterns:
           - "*"
+        # These have the group of their own above.
+        exclude-patterns: ["react", "react-dom", "@types/react", "@types/react-dom"]
         update-types:
           - "minor"
           - "patch"
-    ignore:
-      # Expo SDK 59 pins react, react-dom and react-native to exact versions
-      # (react-dom must also match react exactly), so Dependabot's bumps of
-      # them break the app. They move together with the next Expo SDK update.
-      - dependency-name: "react"
-      - dependency-name: "react-dom"
-      - dependency-name: "react-native"
