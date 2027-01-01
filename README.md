@@ -1,58 +1,71 @@
-# Expense Tracker App
-
 <a name="readme-top"></a>
 
-![p](https://github.com/bell-kevin/expenseTrackerApp/blob/main/screenshots/1.PNG)
+# Expense Tracker
 
-![p](https://github.com/bell-kevin/expenseTrackerApp/blob/main/screenshots/2.PNG)
+Open it here: <https://bell-kevin.github.io/expense-tracker/>
 
-![p](https://github.com/bell-kevin/expenseTrackerApp/blob/main/screenshots/3.PNG)
+Write down what you spend, and see what it comes to. Three things per expense: how much, what for, and which day.
 
-![p](https://github.com/bell-kevin/expenseTrackerApp/blob/main/screenshots/4.PNG)
+It runs in the browser on any phone, tablet or computer. There's nothing to install, no account, no ads and no tracking, and it's free and open source.
 
-![p](https://github.com/bell-kevin/expenseTrackerApp/blob/main/screenshots/5.PNG)
+<p>
+  <img src="screenshots/recent.png" width="24%" alt="The last 7 days: a large total, an Add button, and the expenses of each day printed like a receipt">
+  <img src="screenshots/add.png" width="24%" alt="Adding an expense: an amount, what it was for, and the day">
+  <img src="screenshots/all.png" width="24%" alt="All expenses in dark mode, month by month, each month with its own total">
+  <img src="screenshots/backup.png" width="24%" alt="Saving a backup, and bringing one back">
+</p>
 
-https://github.com/academind/react-native-practical-guide-code/tree/10-http/code/07-handling-request-errors
+The expenses in the pictures are made up.
 
-https://reactnavigation.org/docs/getting-started/
+## What it does
 
-https://github.com/axios/axios
+- **Two totals:** the last 7 days, day by day, and everything so far, month by month.
+- **Quick to add:** the amount comes first with the number keys open, and the day is today unless you change it.
+- **Easy to fix:** tap an expense to change or delete it. A delete can be undone.
+- **Backup:** one file with every expense. It's a plain table that opens in any spreadsheet, and the site reads it back.
+- **Light and dark:** it follows your phone.
+- **No signal needed:** after the first visit it also opens offline, and your browser can add it to your home screen.
 
-## How to:
+Amounts are in US dollars.
 
-Create one app. for both Android and iOS (Apple) using one computer algorithm for both apps. You'll need Visual Studio Code and Android Studio to get started:
+## Where the expenses are
 
-https://code.visualstudio.com/download
+In your browser, on your device, and nowhere else. Nothing you type is sent to anyone: the site has no server and no database, and the page isn't allowed to talk to any address but its own.
 
-https://developer.android.com/studio
+That also means nobody can get them back for you. **Clearing the browser's data erases them**, so save a backup now and then. The same file moves them to another phone or computer. Opening it twice doesn't add anything twice.
 
-If you want to see how your app. will look on iOS (Apple) devices, you'll need Xcode from the Apple app. store:
+## Running it yourself
 
-https://developer.apple.com/xcode/
+You need Node.js 22.18 or newer.
 
-To run the Xcode app, you'll need a fairly new Apple computer.
+```bash
+npm ci          # install exactly what package-lock.json lists
+npm run dev     # start a local server with live reload
+npm test        # run the tests of the amounts, the days and the backup
+npm run build   # type check, then build the site into dist/
+```
 
-https://reactnative.dev/docs/environment-setup
+After a build, `npm run test:browser` uses the site in the engines of Chrome, Safari and Firefox, at phone and desktop sizes and with letters up to twice as large. It needs `npx playwright install` once. Every pull request does the same. Every push to `main` runs the tests and publishes the site to GitHub Pages. A fork publishes to its own address once its Pages source is set to GitHub Actions.
 
-https://reactnative.dev/docs/components-and-apis
+### How the code is laid out
 
-https://reactnative.dev/docs/intro-react
+- `src/core`: the rules, with no browser code. Money is counted in whole cents, days are plain dates with no time zone, and `backup.ts` writes and reads the table.
+- `src/store`: the list, kept in the browser's local storage.
+- `src/screens` and `src/ui`: one file per screen, and the parts they share.
+- `src/sw.js`: the offline copy. The build fills in its file list.
+- `tests` and `browser-tests`: the rules with Node's own test runner, and the site in real browsers.
 
-Check out App.js here in the code files for the computer algorithm code.
+Built with React, TypeScript and Vite. The typeface is [Atkinson Hyperlegible](src/fonts/LICENSE.txt), made by the Braille Institute to be easy to read.
 
-## Storing Projects
+This repository was called expenseTrackerApp and held a React Native phone app that followed [Academind's course](https://github.com/academind/react-native-practical-guide-code). It's still in the history, before version 2.0.
 
-When you complete a React Native project, you should keep it on your storage device for a little while. There are multiple instances where one project will be the basis of another project. The Udemy course keeps building on the projects, so you definitely need to keep those around until you are done with that project in the course.
+## Contributing
 
-BUT -- React Native projects are huge. There is a folder, node_modules, that takes up most of the space. If you keep every project you create in this course, you would need at least 20GB of space, probably more. How can you manage this terrible drain on your storage?
+Bug reports and pull requests are welcome. Please run `npm run lint`, `npm test` and `npm run build` before you open a pull request.
 
-That node_modules folder is automatically added when you create a new project. Once you are done with the project, you can delete that folder, node_modules, and the size of your project will shrink dramatically.
+## License
 
-This does not destroy the project. If you find you need to run an old project again, which no longer has its node_modules folder, open it in Visual Studio Code, open a terminal, and type "npm install". This will load the node_modules folder again, and the project is whole and ready to run.
-
-Note that when you delete that folder, it takes a noticeable amount of time, far more than it takes to reload it.
-
-A good practice for course maintenance is to keep the project in its full state until you are sure you won't be using it in the next few days, then delete the node_modules folder.
+[AGPL-3.0](LICENSE). You can use, change and share it, and a changed version that you offer to others has to stay open too.
 
 
 == We're Using GitHub Under Protest ==

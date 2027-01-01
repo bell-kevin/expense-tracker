@@ -1,0 +1,33 @@
+name: Try
+on:
+  push:
+    branches: ["website-try"]
+permissions:
+  contents: write
+concurrency:
+  group: try
+  cancel-in-progress: true
+jobs:
+  look:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { name: phone, browser: chromium }
+          - { name: small, browser: chromium }
+          - { name: desktop, browser: chromium }
+          - { name: iphone, browser: webkit }
+          - { name: firefox, browser: firefox }
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with: { node-version: 22, cache: npm }
+      - run: npm ci && npm i --no-save axe-core && npm run build
+      - run: npx playwright install --with-deps ${{ matrix.browser }} > /dev/null 2>&1
+      - run: mkdir -p test-results; npx playwright test --project=${{ matrix.name }} > log.txt 2>&1 || true
+      - run: |
+          mkdir out && echo "$GITHUB_SHA" > out/sha && cp log.txt out/ && (cp -r test-results/shots out/ || true) && cd out
+          git init -q -b r && git add -A && git -c user.name=robot -c user.email=robot@users.noreply.github.com commit -qm "results"
+          git push -q --force "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" HEAD:refs/heads/website-try-${{ matrix.name }}
