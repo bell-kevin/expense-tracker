@@ -25,3 +25,10 @@ updates:
         update-types:
           - "minor"
           - "patch"
+    ignore:
+      # The code checker (typescript-eslint) can't read TypeScript 7 yet.
+      - dependency-name: "typescript"
+        update-types: ["version-update:semver-major"]
+      # These describe Node.js 22, which the site is built with.
+      - dependency-name: "@types/node"
+        update-types: ["version-update:semver-major"]
