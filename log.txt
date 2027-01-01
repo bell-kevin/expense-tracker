@@ -1,0 +1,26 @@
+
+Running 20 tests using 2 workers
+
+  ✓   2 [small] › browser-tests/expenses.spec.ts:5:1 › add an expense, and it is still there after closing the site (465ms)
+  ✓   1 [small] › browser-tests/expenses.spec.ts:29:1 › the last 7 days and all, each with its total (579ms)
+  ✓   3 [small] › browser-tests/expenses.spec.ts:45:1 › change an expense (454ms)
+  ✓   4 [small] › browser-tests/expenses.spec.ts:62:1 › delete an expense, and undo it (492ms)
+  ✓   5 [small] › browser-tests/expenses.spec.ts:81:1 › an older expense shows under All right away (379ms)
+  ✓   6 [small] › browser-tests/expenses.spec.ts:91:1 › says what is missing, next to where it goes (398ms)
+  ✓   7 [small] › browser-tests/expenses.spec.ts:108:1 › the Back button closes a screen and keeps the place in the list (343ms)
+  ✓   8 [small] › browser-tests/expenses.spec.ts:121:1 › save a backup, lose everything, and bring it back (477ms)
+  ✓   9 [small] › browser-tests/expenses.spec.ts:148:1 › a file that is no backup changes nothing, and a bad line is named (269ms)
+  ✓  11 [small] › browser-tests/expenses.spec.ts:177:1 › says so when the browser keeps nothing (313ms)
+  ✓  12 [small] › browser-tests/expenses.spec.ts:189:1 › damaged data is set aside, never written over (209ms)
+  ✓  10 [small] › browser-tests/expenses.spec.ts:161:1 › two tabs keep each other’s expenses (593ms)
+  ✓  13 [small] › browser-tests/expenses.spec.ts:197:1 › opens with no signal after the first visit (295ms)
+  ✓  14 [small] › browser-tests/layout.spec.ts:50:3 › every screen fits with letters 1 times as large (1.2s)
+  ✓  15 [small] › browser-tests/layout.spec.ts:50:3 › every screen fits with letters 1.56 times as large (1.3s)
+  ✓  17 [small] › browser-tests/layout.spec.ts:81:1 › light and dark follow the phone (224ms)
+  -  18 [small] › browser-tests/pictures.spec.ts:8:5 › axe › no accessibility faults in light
+  -  19 [small] › browser-tests/pictures.spec.ts:8:5 › axe › no accessibility faults in dark
+  -  20 [small] › browser-tests/pictures.spec.ts:25:1 › pictures
+  ✓  16 [small] › browser-tests/layout.spec.ts:50:3 › every screen fits with letters 2 times as large (1.4s)
+
+  3 skipped
+  17 passed (6.2s)
